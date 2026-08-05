@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Resmi Desa Ambawang - Kec. Kubu, Kab. Kubu Raya</title>
+    <meta name="description" content="Portal Resmi Pemerintah Desa Ambawang, Kecamatan Kubu, Kabupaten Kubu Raya, Kalimantan Barat. Layanan Publik, Transparansi, dan Informasi Terpadu.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        accent: {
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- TOP BAR INFO -->
+    <div class="bg-brand-900 text-white text-xs py-2 px-4 border-b border-brand-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-location-dot text-accent-500 mr-1.5"></i> Desa Ambawang, Kec. Kubu, Kab. Kubu Raya, Prov. Kalimantan Barat</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-clock text-accent-500 mr-1.5"></i> Jam Layanan: Sen - Jum (08.00 - 14.30 WIB)</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:082155241369" class="hover:text-accent-500 transition"><i class="fa-solid fa-phone mr-1"></i> 0821-5524-1369</a>
+                <a href="mailto:desambawang.kuburaya@gmail.com" class="hover:text-accent-500 transition"><i class="fa-solid fa-envelope mr-1"></i> desambawang.kuburaya@gmail.com</a>
+                <button onclick="switchView('admin')" class="bg-accent-600 hover:bg-accent-500 text-gray-900 font-bold px-2.5 py-0.5 rounded text-[11px] transition shadow">
+                    <i class="fa-solid fa-user-shield mr-1"></i> Login Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 glass-nav shadow-md border-b border-gray-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Identitas Desa -->
+                <a href="javascript:void(0)" onclick="switchView('home')" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-brand-700 text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-md group-hover:scale-105 transition transform">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-brand-700">Pemerintah Kabupaten Kubu Raya</span>
+                        <h1 class="text-xl font-extrabold text-gray-900 leading-tight">DESA AMBAWANG</h1>
+                        <span class="block text-[11px] text-gray-500 font-medium">Kecamatan Kubu • Kalimantan Barat</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <button onclick="switchView('home')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-brand-700 hover:bg-brand-50 transition">Beranda</button>
+                    <button onclick="switchView('profil')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-brand-700 hover:bg-brand-50 transition">Profil Desa</button>
+                    <button onclick="switchView('pemerintahan')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-brand-700 hover:bg-brand-50 transition">Pemerintahan</button>
+                    <button onclick="switchView('berita')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-brand-700 hover:bg-brand-50 transition">Berita</button>
+                    <button onclick="switchView('potensi')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-brand-700 hover:bg-brand-50 transition">Potensi</button>
+                    <button onclick="switchView('transparansi')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-brand-700 hover:bg-brand-50 transition">Transparansi</button>
+                    <button onclick="switchView('layanan')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-brand-700 hover:bg-brand-50 transition">Layanan</button>
+                    <button onclick="switchView('pengaduan')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-brand-700 hover:bg-brand-50 transition">Pengaduan</button>
+                    <button onclick="switchView('kontak')" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-brand-700 hover:bg-brand-50 transition">Kontak</button>
+                </nav>
+
+                <!-- Search & Mobile Button -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleModal('modal-search')" class="p-2.5 rounded-full text-gray-600 hover:text-brand-700 hover:bg-brand-50 transition" title="Cari Website">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <button onclick="switchView('home')" class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700">Beranda</button>
+            <button onclick="switchView('profil')" class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700">Profil Desa</button>
+            <button onclick="switchView('pemerintahan')" class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700">Pemerintahan</button>
+            <button onclick="switchView('berita')" class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700">Berita</button>
+            <button onclick="switchView('potensi')" class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700">Potensi Desa</button>
+            <button onclick="switchView('transparansi')" class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700">Transparansi APBDes</button>
+            <button onclick="switchView('layanan')" class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700">Layanan Publik</button>
+            <button onclick="switchView('pengaduan')" class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700">Pengaduan Masyarakat</button>
+            <button onclick="switchView('kontak')" class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-700">Kontak</button>
+        </div>
+    </header>
+
+    <!-- SEARCH MODAL -->
+    <div id="modal-search" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl transform transition-all">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+                <h3 class="text-lg font-bold text-gray-800"><i class="fa-solid fa-search text-brand-600 mr-2"></i>Pencarian Informasi</h3>
+                <button onclick="toggleModal('modal-search')" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+            </div>
+            <div class="mt-4">
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Ketik kata kunci (misal: Surat Domisili, APBDes, Berita...)" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-gray-400"></i>
+                </div>
+                <div class="mt-4 space-y-2 max-h-60 overflow-y-auto text-sm text-gray-600">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Pencarian Populer:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="quickSearch('Layanan Surat')" class="px-3 py-1 bg-gray-100 hover:bg-brand-50 hover:text-brand-700 rounded-full text-xs transition">Surat Keterangan Usaha</button>
+                        <button onclick="quickSearch('APBDes')" class="px-3 py-1 bg-gray-100 hover:bg-brand-50 hover:text-brand-700 rounded-full text-xs transition">Transparansi Dana Desa</button>
+                        <button onclick="quickSearch('Bansos')" class="px-3 py-1 bg-gray-100 hover:bg-brand-50 hover:text-brand-700 rounded-full text-xs transition">Informasi BLT & Bansos</button>
+                        <button onclick="quickSearch('Pengaduan')" class="px-3 py-1 bg-gray-100 hover:bg-brand-50 hover:text-brand-700 rounded-full text-xs transition">Lapor Pengaduan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PENGUMUMAN TICKER BANNER -->
+    <div class="bg-amber-500 text-gray-900 py-2 px-4 shadow-inner">
+        <div class="max-w-7xl mx-auto flex items-center gap-3">
+            <span class="bg-gray-900 text-amber-400 text-xs font-bold px-2.5 py-1 rounded uppercase tracking-wide flex items-center shrink-0">
+                <i class="fa-solid fa-bullhorn mr-1.5 animate-pulse"></i> Pengumuman
+            </span>
+            <marquee class="text-xs font-semibold" scrollamount="6">
+                Penyaluran Bantuan Langsung Tunai (BLT-DD) Tahap I akan dilaksanakan pada hari Senin di Kantor Desa Ambawang. Harap membawa KTP asli dan Kartu Keluarga. | Himbauan Gotong Royong Kerja Bakti Lingkungan Serentak Seluruh RT pada hari Minggu besok.
+            </marquee>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA WITH DYNAMIC VIEWS -->
+    <main class="flex-grow">
+
+        <!-- ==================== VIEW 1: BERANDA (HOME) ==================== -->
+        <section id="view-home" class="view-page">
+            <!-- HERO SECTION -->
+            <div class="relative bg-gradient-to-r from-brand-900 via-brand-800 to-gray-900 text-white overflow-hidden py-24 lg:py-32">
+                <div class="absolute inset-0 z-0 opacity-25 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-900 via-transparent to-transparent z-0"></div>
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left">
+                    <div class="grid lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-8 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-emerald-200">
+                                <i class="fa-solid fa-shield-halved text-accent-500"></i> Portal Pelayanan Publik & Informasi Resmi
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                                Selamat Datang di Website Resmi <span class="text-accent-500">Desa Ambawang</span>
+                            </h1>
+                            <p class="text-base sm:text-lg text-gray-200 font-normal max-w-2xl leading-relaxed">
+                                Pusat pelayanan publik digital, transparansi tata kelola pemerintahan, dan informasi terkini masyarakat Desa Ambawang, Kecamatan Kubu, Kabupaten Kubu Raya, Kalimantan Barat.
+                            </p>
+                            <div class="flex flex-wrap gap-4 pt-2 justify-center lg:justify-start">
+                                <button onclick="switchView('layanan')" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-emerald-900/40 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                                    <i class="fa-solid fa-file-lines"></i> Layanan Desa
+                                </button>
+                                <button onclick="switchView('profil')" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold px-7 py-3.5 rounded-xl border border-white/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-info"></i> Profil Desa
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Hero Quick Card Widget -->
+                        <div class="lg:col-span-4 hidden lg:block">
+                            <div class="bg-white/10 backdrop-blur-lg p-6 rounded-3xl border border-white/20 text-white shadow-2xl space-y-4">
+                                <h3 class="font-bold text-lg border-b border-white/20 pb-3 flex items-center justify-between">
+                                    <span><i class="fa-solid fa-bolt text-accent-500 mr-2"></i>Akses Cepat</span>
+                                    <span class="text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded">Online 24/7</span>
+                                </h3>
+                                <button onclick="switchView('layanan')" class="w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/20 transition border border-white/10 flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-300 font-bold"><i class="fa-solid fa-file-pen"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Buat Surat Online</div>
+                                        <div class="text-xs text-gray-300">Pengajuan SKTM, SKU, Domisili</div>
+                                    </div>
+                                </button>
+                                <button onclick="switchView('pengaduan')" class="w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/20 transition border border-white/10 flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-300 font-bold"><i class="fa-solid fa-comments"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Lapor Pengaduan</div>
+                                        <div class="text-xs text-gray-300">Sampaikan keluhan & aspirasi</div>
+                                    </div>
+                                </button>
+                                <button onclick="switchView('transparansi')" class="w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/20 transition border border-white/10 flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-300 font-bold"><i class="fa-solid fa-chart-pie"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Transparansi Dana Desa</div>
+                                        <div class="text-xs text-gray-300">Laporan APBDes Terbuka</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATISTIK DESA CARD GRID -->
+            <div class="-mt-12 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+                    <!-- Stat 1 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-lg border border-gray-100 flex flex-col justify-between hover:border-brand-500 transition">
+                        <div class="flex items-center justify-between text-brand-600 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Penduduk</span>
+                            <i class="fa-solid fa-users text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-gray-900">4.850</span>
+                            <span class="text-xs text-gray-500 block font-medium">Jiwa Terdaftar</span>
+                        </div>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-lg border border-gray-100 flex flex-col justify-between hover:border-brand-500 transition">
+                        <div class="flex items-center justify-between text-brand-600 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Kepala Keluarga</span>
+                            <i class="fa-solid fa-house-chimney-user text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-gray-900">1.320</span>
+                            <span class="text-xs text-gray-500 block font-medium">Kepala Keluarga (KK)</span>
+                        </div>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-lg border border-gray-100 flex flex-col justify-between hover:border-brand-500 transition">
+                        <div class="flex items-center justify-between text-brand-600 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Luas Wilayah</span>
+                            <i class="fa-solid fa-map-location-dot text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-gray-900">48,5</span>
+                            <span class="text-xs text-gray-500 block font-medium">Kilometer Persegi (Km²)</span>
+                        </div>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-lg border border-gray-100 flex flex-col justify-between hover:border-brand-500 transition">
+                        <div class="flex items-center justify-between text-brand-600 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Dusun</span>
+                            <i class="fa-solid fa-tree-city text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-gray-900">4</span>
+                            <span class="text-xs text-gray-500 block font-medium">Wilayah Dusun</span>
+                        </div>
+                    </div>
+                    <!-- Stat 5 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-lg border border-gray-100 col-span-2 md:col-span-1 flex flex-col justify-between hover:border-brand-500 transition">
+                        <div class="flex items-center justify-between text-brand-600 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">RT / RW</span>
+                            <i class="fa-solid fa-sitemap text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-gray-900">12 / 4</span>
+                            <span class="text-xs text-gray-500 block font-medium">Rukun Tetangga & RW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAMBUTAN KEPALA DESA -->
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl p-8 lg:p-12 shadow-md border border-gray-100">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-4 text-center">
+                            <div class="relative inline-block">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Kepala Desa Ambawang" class="w-56 h-72 object-cover rounded-2xl shadow-xl mx-auto border-4 border-brand-50">
+                                <div class="absolute -bottom-3 inset-x-0 bg-brand-700 text-white text-xs py-1.5 px-3 rounded-full shadow font-bold mx-auto w-4/5">
+                                    Kepala Desa Ambawang
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-xl text-gray-900 mt-6">Ahmad Subarkah, S.IP</h3>
+                            <p class="text-xs text-gray-500">Masa Jabatan 2021 - 2027</p>
+                        </div>
+                        <div class="lg:col-span-8 space-y-4">
+                            <div class="inline-block bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                Sambutan Kepala Desa
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-snug">
+                                "Mewujudkan Desa Ambawang yang Mandiri, Sejahtera, dan Berbasis Digital"
+                            </h2>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Assalamu’alaikum Warahmatullahi Wabarakatuh, Selamat Sejahtera untuk Kita Semua.
+                            </p>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Selamat datang di portal resmi Pemerintah Desa Ambawang, Kecamatan Kubu, Kabupaten Kubu Raya. Website ini hadir sebagai wujud keterbukaan informasi publik dan komitmen kami dalam meningkatkan kualitas pelayanan kepada seluruh warga masyarakat.
+                            </p>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Melalui media ini, masyarakat dapat mengurus surat-menyurat secara online, memantau transparansi Anggaran Pendapatan dan Belanja Desa (APBDes), menyampaikan pengaduan, hingga memperoleh informasi seputar potensi desa. Mari bersama-sama kita bangun Desa Ambawang yang lebih maju dan berdaya saing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BERITA TERBARU & AGENDA SECTION -->
+            <section class="py-12 bg-gray-100/70">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-12 gap-8">
+                        
+                        <!-- Main News (8 Cols) -->
+                        <div class="lg:col-span-8 space-y-6">
+                            <div class="flex justify-between items-end border-b border-gray-200 pb-4">
+                                <div>
+                                    <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Kabar Desa</span>
+                                    <h2 class="text-2xl font-extrabold text-gray-900">Berita & Kegiatan Terbaru</h2>
+                                </div>
+                                <button onclick="switchView('berita')" class="text-xs font-bold text-brand-700 hover:text-brand-800 flex items-center gap-1">
+                                    Lihat Semua Berita <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-6" id="home-news-grid">
+                                <!-- Card Berita 1 -->
+                                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                                    <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=600&q=80" alt="Musrenbangdes" class="h-48 w-full object-cover">
+                                    <div class="p-5 flex-grow flex flex-col justify-between space-y-3">
+                                        <div>
+                                            <div class="flex items-center gap-2 text-xs text-gray-400 mb-2">
+                                                <span class="bg-brand-50 text-brand-700 font-bold px-2 py-0.5 rounded">Pembangunan</span>
+                                                <span><i class="fa-regular fa-calendar mr-1"></i>24 Mei 2026</span>
+                                            </div>
+                                            <h3 class="font-bold text-gray-900 hover:text-brand-700 transition line-clamp-2">
+                                                Pelaksanaan Musrenbangdes Tahun 2026 Penyusunan Rencana Pembangunan Desa Ambawang
+                                            </h3>
+                                            <p class="text-xs text-gray-500 mt-2 line-clamp-3">
+                                                Pemerintah Desa Ambawang menggelar Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes) yang dihadiri seluruh elemen masyarakat...
+                                            </p>
+                                        </div>
+                                        <button onclick="readNewsDetail('Musrenbangdes 2026')" class="text-xs font-bold text-brand-600 hover:text-brand-800 self-start">Baca Selengkapnya &rarr;</button>
+                                    </div>
+                                </div>
+
+                                <!-- Card Berita 2 -->
+                                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" alt="Penanaman Pohon" class="h-48 w-full object-cover">
+                                    <div class="p-5 flex-grow flex flex-col justify-between space-y-3">
+                                        <div>
+                                            <div class="flex items-center gap-2 text-xs text-gray-400 mb-2">
+                                                <span class="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded">Kegiatan Desa</span>
+                                                <span><i class="fa-regular fa-calendar mr-1"></i>18 Mei 2026</span>
+                                            </div>
+                                            <h3 class="font-bold text-gray-900 hover:text-brand-700 transition line-clamp-2">
+                                                Program Penghijauan Lingkungan: Penanaman 1.000 Bibit Pohon Mangrove dan Kelapa
+                                            </h3>
+                                            <p class="text-xs text-gray-500 mt-2 line-clamp-3">
+                                                Guna mencegah abrasi dan menjaga ekosistem pesisir sungai, warga Desa Ambawang bergotong royong melakukan penanaman bibit pohon...
+                                            </p>
+                                        </div>
+                                        <button onclick="readNewsDetail('Penanaman Mangrove')" class="text-xs font-bold text-brand-600 hover:text-brand-800 self-start">Baca Selengkapnya &rarr;</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Agenda & Pengumuman (4 Cols) -->
+                        <div class="lg:col-span-4 space-y-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                                <h3 class="font-bold text-gray-900 text-lg border-b border-gray-100 pb-3 flex items-center gap-2">
+                                    <i class="fa-regular fa-calendar-check text-brand-600"></i> Agenda Desa Upcoming
+                                </h3>
+                                <div class="mt-4 space-y-4">
+                                    <div class="flex gap-4 items-start pb-3 border-b border-gray-50">
+                                        <div class="bg-brand-100 text-brand-800 font-extrabold text-center px-3 py-2 rounded-xl shrink-0">
+                                            <span class="block text-xs uppercase">Jun</span>
+                                            <span class="text-lg">08</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-gray-900">Posyandu Balita & Lansia Dusun Melati</h4>
+                                            <p class="text-xs text-gray-500 mt-0.5"><i class="fa-regular fa-clock mr-1"></i> 08.30 WIB • Poskesdes</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex gap-4 items-start pb-3 border-b border-gray-50">
+                                        <div class="bg-amber-100 text-amber-800 font-extrabold text-center px-3 py-2 rounded-xl shrink-0">
+                                            <span class="block text-xs uppercase">Jun</span>
+                                            <span class="text-lg">14</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-gray-900">Penyaluran BLT Dana Desa Tahap II</h4>
+                                            <p class="text-xs text-gray-500 mt-0.5"><i class="fa-regular fa-clock mr-1"></i> 09.00 WIB • Aula Balai Desa</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex gap-4 items-start">
+                                        <div class="bg-blue-100 text-blue-800 font-extrabold text-center px-3 py-2 rounded-xl shrink-0">
+                                            <span class="block text-xs uppercase">Jun</span>
+                                            <span class="text-lg">20</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-gray-900">Pelatihan Digitalisasi UMKM Desa</h4>
+                                            <p class="text-xs text-gray-500 mt-0.5"><i class="fa-regular fa-clock mr-1"></i> 13.00 WIB • Ruang Perpustakaan</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- POTENSI DESA PREVIEW -->
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Keunggulan Lokal</span>
+                    <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Potensi Utama Desa Ambawang</h2>
+                    <p class="text-gray-500 text-sm mt-2">Sektor kekayaan alam, perkebunan, pertukangan, serta Usaha Mikro Kecil Menengah yang menopang perekonomian desa.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-900">Perkebunan Kelapa & Sawit</h3>
+                        <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                            Komoditas utama warga Desa Ambawang dengan hasil panen berkualitas tinggi yang menyuplai berbagai industri pengolahan regional.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-fish"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-900">Perikanan Sungai & Tambak</h3>
+                        <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                            Potensi budidaya ikan air tawar dan tangkapan hasil sungai yang melimpah mendukung ketahanan pangan dan usaha olahan ikan khas.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-900">UMKM Kerajinan & Kuliner</h3>
+                        <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                            Produk anyaman tradisional khas Kalimantan dan olahan kuliner lokal karya kelompok ibu-ibu PKK desa.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+
+        <!-- ==================== VIEW 2: PROFIL DESA ==================== -->
+        <section id="view-profil" class="view-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Mengenal Lebih Dekat</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Profil Desa Ambawang</h2>
+                <p class="text-gray-500 text-sm mt-2">Sejarah, visi-misi, kondisi geografis, dan demografi wilayah Desa Ambawang, Kecamatan Kubu, Kabupaten Kubu Raya.</p>
+            </div>
+
+            <!-- SEJARAH -->
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 space-y-4">
+                <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2 border-b border-gray-100 pb-3">
+                    <i class="fa-solid fa-book-open text-brand-600"></i> Sejarah Desa
+                </h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Desa Ambawang berdiri sejak puluhan tahun lalu di wilayah pesisir perairan Kecamatan Kubu. Berasal dari pemukiman warga lokal Kalimantan Barat yang mengandalkan mata pencaharian di sektor pertanian dan perkebunan, Desa Ambawang berkembang pesat menjadi desa yang berdaya saing dengan menjunjung tinggi nilai gotong royong dan kearifan lokal.
+                </p>
+            </div>
+
+            <!-- VISI & MISI -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-brand-900 text-white p-8 rounded-3xl shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-accent-500 uppercase tracking-widest">Arah Pembangunan</span>
+                        <h3 class="text-2xl font-extrabold mt-1 mb-4">Visi Desa</h3>
+                        <blockquote class="text-lg italic font-light text-brand-100 border-l-4 border-accent-500 pl-4">
+                            "Terwujudnya Desa Ambawang yang Mandiri, Sejahtera, Transparan, Berbudaya, dan Unggul dalam Pelayanan Publik Berbasis Digital."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-widest">Langkah Strategis</span>
+                    <h3 class="text-2xl font-extrabold text-gray-900 mt-1 mb-4">Misi Desa</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-1"></i>
+                            <span>Meningkatkan kualitas tata kelola pemerintahan desa yang jujur, transparan, dan akuntabel.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-1"></i>
+                            <span>Mengoptimalkan pelayanan administrasi masyarakat secara cepat dan modern.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-1"></i>
+                            <span>Mendorong pemberdayaan ekonomi masyarakat berbasis potensi perkebunan dan UMKM.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-1"></i>
+                            <span>Meningkatkan pembangunan infrastruktur desa yang merata dan berwawasan lingkungan.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- GEOGRAFI & BATAS WILAYAH -->
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <h3 class="text-xl font-bold text-gray-900 border-b border-gray-100 pb-3">
+                        <i class="fa-solid fa-compass text-brand-600 mr-2"></i>Kondisi Geografis & Batas Wilayah
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Desa Ambawang terletak di wilayah Kecamatan Kubu, Kabupaten Kubu Raya, Kalimantan Barat. Memiliki kontur wilayah dataran dengan lahan perkebunan produktif dan akses jalur perairan.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-xs font-semibold">
+                        <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                            <span class="text-gray-400 block uppercase">Utara</span>
+                            <span class="text-gray-800">Desa Teluk Nangka</span>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                            <span class="text-gray-400 block uppercase">Selatan</span>
+                            <span class="text-gray-800">Sungai Kubu</span>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                            <span class="text-gray-400 block uppercase">Timur</span>
+                            <span class="text-gray-800">Desa Dabong</span>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                            <span class="text-gray-400 block uppercase">Barat</span>
+                            <span class="text-gray-800">Kecamatan Batu Ampar</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Interactive Map Placeholder -->
+                <div class="lg:col-span-6 bg-gray-200 h-64 rounded-2xl overflow-hidden relative shadow-inner">
+                    <iframe src="https://maps.google.com/maps?q=Kubu%20Raya%20Kalimantan%20Barat&t=&z=10&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== VIEW 3: PEMERINTAHAN ==================== -->
+        <section id="view-pemerintahan" class="view-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Aparatur Desa</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Struktur Pemerintahan Desa</h2>
+                <p class="text-gray-500 text-sm mt-2">Susunan Perangkat Desa Ambawang yang siap melayani masyarakat dengan profesionalisme dan dedikasi.</p>
+            </div>
+
+            <!-- Grid Perangkat Desa -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Kades -->
+                <div class="bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-sm hover:shadow-lg transition">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Kepala Desa" class="w-28 h-28 rounded-full object-cover mx-auto mb-4 border-4 border-brand-100 shadow">
+                    <h3 class="font-bold text-gray-900 text-base">Ahmad Subarkah, S.IP</h3>
+                    <p class="text-xs font-bold text-brand-700 uppercase tracking-wide mt-0.5">Kepala Desa</p>
+                    <p class="text-xs text-gray-500 mt-2">Penanggung jawab utama jalannya pemerintahan desa.</p>
+                </div>
+
+                <!-- Sekdes -->
+                <div class="bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-sm hover:shadow-lg transition">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Sekretaris Desa" class="w-28 h-28 rounded-full object-cover mx-auto mb-4 border-4 border-brand-100 shadow">
+                    <h3 class="font-bold text-gray-900 text-base">Rina Kartika, S.E</h3>
+                    <p class="text-xs font-bold text-brand-700 uppercase tracking-wide mt-0.5">Sekretaris Desa</p>
+                    <p class="text-xs text-gray-500 mt-2">Koordinator bidang administrasi & sekretariat desa.</p>
+                </div>
+
+                <!-- Kaur Keuangan -->
+                <div class="bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-sm hover:shadow-lg transition">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Kaur Keuangan" class="w-28 h-28 rounded-full object-cover mx-auto mb-4 border-4 border-brand-100 shadow">
+                    <h3 class="font-bold text-gray-900 text-base">Hendra Wijaya</h3>
+                    <p class="text-xs font-bold text-brand-700 uppercase tracking-wide mt-0.5">Kaur Keuangan</p>
+                    <p class="text-xs text-gray-500 mt-2">Pengelola administrasi keuangan & APBDes.</p>
+                </div>
+
+                <!-- Kasi Pelayanan -->
+                <div class="bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-sm hover:shadow-lg transition">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Kasi Pelayanan" class="w-28 h-28 rounded-full object-cover mx-auto mb-4 border-4 border-brand-100 shadow">
+                    <h3 class="font-bold text-gray-900 text-base">Siti Nurhaliza</h3>
+                    <p class="text-xs font-bold text-brand-700 uppercase tracking-wide mt-0.5">Kasi Pelayanan</p>
+                    <p class="text-xs text-gray-500 mt-2">Penanggung jawab layanan administrasi publik.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== VIEW 4: BERITA DESA ==================== -->
+        <section id="view-berita" class="view-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-200 pb-6">
+                <div>
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Portal Informasi</span>
+                    <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Berita & Kabar Desa</h2>
+                </div>
+                <!-- Filter Category Buttons -->
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <button class="px-3.5 py-1.5 rounded-full bg-brand-700 text-white font-semibold">Semua</button>
+                    <button class="px-3.5 py-1.5 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 font-semibold">Pembangunan</button>
+                    <button class="px-3.5 py-1.5 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 font-semibold">Kegiatan Desa</button>
+                    <button class="px-3.5 py-1.5 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 font-semibold">Pengumuman</button>
+                </div>
+            </div>
+
+            <!-- News Cards Grid -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=600&q=80" class="h-48 w-full object-cover" alt="Berita 1">
+                    <div class="p-5 space-y-3">
+                        <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">Pembangunan</span>
+                        <h3 class="font-bold text-gray-900 text-base hover:text-brand-700">Musrenbangdes Tahun 2026 Sukses Dilaksanakan</h3>
+                        <p class="text-xs text-gray-500 line-clamp-3">Perencanaan program prioritas infrastruktur jalan desa dan peningkatan ekonomi UMKM lokal...</p>
+                        <div class="pt-3 border-t border-gray-100 flex justify-between items-center text-xs text-gray-400">
+                            <span><i class="fa-regular fa-user mr-1"></i> Admin Desa</span>
+                            <span>24 Mei 2026</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" class="h-48 w-full object-cover" alt="Berita 2">
+                    <div class="p-5 space-y-3">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Kegiatan Desa</span>
+                        <h3 class="font-bold text-gray-900 text-base hover:text-brand-700">Aksi Penanaman Mangrove Pesisir Sungai</h3>
+                        <p class="text-xs text-gray-500 line-clamp-3">Masyarakat bersinergi dengan kelompok pemuda peduli lingkungan menanam bibit pelindung erosi...</p>
+                        <div class="pt-3 border-t border-gray-100 flex justify-between items-center text-xs text-gray-400">
+                            <span><i class="fa-regular fa-user mr-1"></i> Admin Desa</span>
+                            <span>18 Mei 2026</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=600&q=80" class="h-48 w-full object-cover" alt="Berita 3">
+                    <div class="p-5 space-y-3">
+                        <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">Pengumuman</span>
+                        <h3 class="font-bold text-gray-900 text-base hover:text-brand-700">Jadwal Pemutakhiran Data Penduduk KTP-el</h3>
+                        <p class="text-xs text-gray-500 line-clamp-3">Dihimbau kepada warga yang belum melengkapi data kependudukan untuk membawa berkas ke balai desa...</p>
+                        <div class="pt-3 border-t border-gray-100 flex justify-between items-center text-xs text-gray-400">
+                            <span><i class="fa-regular fa-user mr-1"></i> Admin Desa</span>
+                            <span>10 Mei 2026</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- ==================== VIEW 5: POTENSI DESA ==================== -->
+        <section id="view-potensi" class="view-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Kekayaan Lokal</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Potensi & Komoditas Unggulan</h2>
+                <p class="text-gray-500 text-sm mt-2">Mengenal sektor ekonomi unggulan yang menjadi sumber mata pencaharian warga Desa Ambawang.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 flex flex-col md:flex-row">
+                    <img src="https://images.unsplash.com/photo-1595855719940-593422582297?auto=format&fit=crop&w=500&q=80" class="md:w-1/2 h-56 md:h-auto object-cover" alt="Perkebunan Kelapa">
+                    <div class="p-6 md:w-1/2 space-y-3">
+                        <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">Perkebunan</span>
+                        <h3 class="font-bold text-xl text-gray-900">Perkebunan Kelapa Sawit & Kelapa</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">Merupakan penghasil utama minyak kelapa dan bahan baku komoditas ekspor daerah Kubu Raya.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 flex flex-col md:flex-row">
+                    <img src="https://images.unsplash.com/photo-1516788405349-49775ef92a8b?auto=format&fit=crop&w=500&q=80" class="md:w-1/2 h-56 md:h-auto object-cover" alt="Kerajinan Tangan">
+                    <div class="p-6 md:w-1/2 space-y-3">
+                        <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full">Kerajinan UMKM</span>
+                        <h3 class="font-bold text-xl text-gray-900">Anyaman Tradisional Khas</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">Produksi tas, tikar, dan pernak-pernik berbahan dasar serat alam karya perajin desa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== VIEW 6: TRANSPARANSI DESA ==================== -->
+        <section id="view-transparansi" class="view-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Akuntabilitas Publik</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Transparansi Dana Desa & APBDes</h2>
+                <p class="text-gray-500 text-sm mt-2">Laporan Anggaran Pendapatan dan Belanja Desa Ambawang Tahun Anggaran 2026.</p>
+            </div>
+
+            <!-- Visual Cards Ringkasan APBDes -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-brand-700 to-brand-900 text-white p-6 rounded-3xl shadow-md">
+                    <span class="text-xs uppercase tracking-wider text-brand-200">Total Pendapatan Desa</span>
+                    <h3 class="text-3xl font-black mt-2">Rp 1.485.000.000</h3>
+                    <div class="mt-4 pt-4 border-t border-brand-600 text-xs text-brand-100 flex justify-between">
+                        <span>Dana Desa (DD):</span>
+                        <span class="font-bold">Rp 890.000.000</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-700 to-blue-900 text-white p-6 rounded-3xl shadow-md">
+                    <span class="text-xs uppercase tracking-wider text-blue-200">Total Belanja Desa</span>
+                    <h3 class="text-3xl font-black mt-2">Rp 1.410.000.000</h3>
+                    <div class="mt-4 pt-4 border-t border-blue-600 text-xs text-blue-100 flex justify-between">
+                        <span>Bidang Pembangunan:</span>
+                        <span class="font-bold">Rp 650.000.000</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-emerald-600 to-teal-800 text-white p-6 rounded-3xl shadow-md">
+                    <span class="text-xs uppercase tracking-wider text-emerald-200">Realisasi Anggaran</span>
+                    <h3 class="text-3xl font-black mt-2">78,4 %</h3>
+                    <div class="mt-4 pt-4 border-t border-emerald-500 text-xs text-emerald-100 flex justify-between">
+                        <span>Status Laporan:</span>
+                        <span class="font-bold text-amber-300">Audit Selesai (WTP)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Downloadable Document Table -->
+            <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                    <h3 class="font-bold text-gray-900 text-lg">Dokumen Laporan Keuangan & APBDes</h3>
+                    <span class="text-xs text-gray-400">Format Dokumen PDF</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-500 uppercase tracking-wider font-semibold border-b border-gray-100">
+                                <th class="py-4 px-6">Nama Dokumen</th>
+                                <th class="py-4 px-6">Tahun</th>
+                                <th class="py-4 px-6">Ukuran</th>
+                                <th class="py-4 px-6 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 text-gray-700">
+                            <tr>
+                                <td class="py-4 px-6 font-semibold"><i class="fa-regular fa-file-pdf text-red-500 mr-2 text-base"></i> Rincian APBDes Ambawang TA 2026</td>
+                                <td class="py-4 px-6">2026</td>
+                                <td class="py-4 px-6">2.4 MB</td>
+                                <td class="py-4 px-6 text-right">
+                                    <button onclick="alert('Mengunduh Berkas APBDes 2026...');" class="px-3.5 py-1.5 bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white rounded-lg font-bold transition">
+                                        <i class="fa-solid fa-download mr-1"></i> Download
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-semibold"><i class="fa-regular fa-file-pdf text-red-500 mr-2 text-base"></i> Laporan Realisasi Penyaluran BLT Dana Desa</td>
+                                <td class="py-4 px-6">2026</td>
+                                <td class="py-4 px-6">1.8 MB</td>
+                                <td class="py-4 px-6 text-right">
+                                    <button onclick="alert('Mengunduh Laporan Realisasi...');" class="px-3.5 py-1.5 bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white rounded-lg font-bold transition">
+                                        <i class="fa-solid fa-download mr-1"></i> Download
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== VIEW 7: LAYANAN DESA ==================== -->
+        <section id="view-layanan" class="view-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Layanan Publik Digital</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Pengajuan Surat Online</h2>
+                <p class="text-gray-500 text-sm mt-2">Buat permohonan surat keterangan administrasi desa tanpa perlu mengantre lama di balai desa.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Service Options -->
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">Pilih Jenis Surat:</h3>
+
+                    <div onclick="selectSurat('Surat Keterangan Usaha (SKU)')" class="service-card p-5 bg-white rounded-2xl border border-gray-100 hover:border-brand-500 shadow-sm hover:shadow cursor-pointer transition flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-briefcase"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Surat Keterangan Usaha (SKU)</h4>
+                                <p class="text-xs text-gray-500">Persyaratan: KTP & KK Pemohon</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+
+                    <div onclick="selectSurat('Surat Keterangan Tidak Mampu (SKTM)')" class="service-card p-5 bg-white rounded-2xl border border-gray-100 hover:border-brand-500 shadow-sm hover:shadow cursor-pointer transition flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-id-card"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Surat Keterangan Tidak Mampu (SKTM)</h4>
+                                <p class="text-xs text-gray-500">Persyaratan: KTP, KK & Pengantar RT</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+
+                    <div onclick="selectSurat('Surat Keterangan Domisili')" class="service-card p-5 bg-white rounded-2xl border border-gray-100 hover:border-brand-500 shadow-sm hover:shadow cursor-pointer transition flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-house-user"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Surat Keterangan Domisili</h4>
+                                <p class="text-xs text-gray-500">Persyaratan: KTP/KK & Bukti Tempat Tinggal</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- Form Interactive Area -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-lg sticky top-28 space-y-4">
+                        <h3 class="font-bold text-gray-900 text-lg border-b border-gray-100 pb-3" id="form-surat-title">
+                            Form Pengajuan Surat
+                        </h3>
+                        <form onsubmit="submitSurat(event)" class="space-y-4 text-xs sm:text-sm">
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">Jenis Surat</label>
+                                <input type="text" id="input-jenis-surat" readonly value="Surat Keterangan Usaha (SKU)" class="w-full p-3 bg-gray-100 border border-gray-300 rounded-xl font-bold text-brand-700 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">NIK (Nomor Induk Kependudukan)</label>
+                                <input type="number" required placeholder="16 digit NIK KTP" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                                <input type="text" required placeholder="Sesuai KTP" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">Nomor WhatsApp / HP</label>
+                                <input type="tel" required placeholder="082155241369" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">Upload Berkas Syarat (PDF/JPG)</label>
+                                <input type="file" required class="w-full p-2 bg-gray-50 border border-gray-300 rounded-xl text-xs">
+                            </div>
+                            <button type="submit" class="w-full py-3.5 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow transition">
+                                <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Permohonan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== VIEW 8: PENGADUAN MASYARAKAT ==================== -->
+        <section id="view-pengaduan" class="view-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Lapor Pak Kades</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Pengaduan & Aspirasi Warga</h2>
+                <p class="text-gray-500 text-sm mt-2">Sampaikan keluhan jalan rusak, fasilitas umum, bantuan sosial, atau saran untuk kemajuan desa.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Form Pengaduan -->
+                <div class="lg:col-span-7 bg-white p-8 rounded-3xl shadow-sm border border-gray-100 space-y-6">
+                    <h3 class="font-bold text-gray-900 text-xl border-b border-gray-100 pb-3">Formulir Pengaduan Online</h3>
+                    <form onsubmit="submitPengaduan(event)" class="space-y-4 text-xs sm:text-sm">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">Nama Pelapor</label>
+                                <input type="text" required placeholder="Nama Anda" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">Nomor WhatsApp</label>
+                                <input type="tel" required placeholder="08xxxxxxxxxx" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-gray-700 mb-1">Kategori Pengaduan</label>
+                            <select class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                                <option>Infrastruktur & Jalan Rusak</option>
+                                <option>Pelayanan Kantor Desa</option>
+                                <option>Bantuan Sosial & Keuangan</option>
+                                <option>Keamanan & Ketertiban</option>
+                                <option>Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-gray-700 mb-1">Rincian Laporan / Pengaduan</label>
+                            <textarea rows="4" required placeholder="Jelaskan secara detail permasalahan atau aspirasi Anda..." class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-gray-900 font-bold rounded-xl shadow transition">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Laporan Pengaduan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tracker Ticket Widget -->
+                <div class="lg:col-span-5 bg-brand-900 text-white p-8 rounded-3xl shadow-lg space-y-4">
+                    <h3 class="font-bold text-xl border-b border-brand-800 pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-ticket text-accent-500"></i> Cek Status Pengaduan
+                    </h3>
+                    <p class="text-xs text-brand-200 leading-relaxed">
+                        Masukkan Nomor Tiket Pengaduan yang Anda dapatkan setelah mengirim laporan untuk memantau status tindak lanjut petugas.
+                    </p>
+                    <div class="mt-4 space-y-3">
+                        <input type="text" id="input-ticket" placeholder="Contoh: TKT-2026-089" class="w-full p-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 uppercase focus:outline-none">
+                        <button onclick="checkTicket()" class="w-full py-3 bg-accent-600 hover:bg-accent-500 text-gray-900 font-bold rounded-xl transition">
+                            <i class="fa-solid fa-magnifying-glass mr-2"></i> Lacak Tiket
+                        </button>
+                    </div>
+                    <div id="ticket-result" class="hidden p-4 bg-white/10 rounded-xl border border-white/20 text-xs space-y-2 mt-4">
+                        <div class="flex justify-between font-bold">
+                            <span>Status:</span>
+                            <span class="text-emerald-400">Sedang Diproses Tim Teknis</span>
+                        </div>
+                        <p class="text-gray-300">Catatan Petugas: Petugas lapangan telah dijadwalkan meninjau lokasi esok hari.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== VIEW 9: KONTAK ==================== -->
+        <section id="view-kontak" class="view-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Hubungi Kami</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Kontak Kantor Desa</h2>
+                <p class="text-gray-500 text-sm mt-2">Pemerintah Desa Ambawang siap melayani kebutuhan informasi dan administrasi warga.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 bg-white p-8 rounded-3xl shadow-sm border border-gray-100 space-y-6">
+                    <h3 class="font-bold text-gray-900 text-xl border-b border-gray-100 pb-3">Informasi Kontak</h3>
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-lg shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Alamat Kantor Desa</h4>
+                                <p class="text-gray-500 mt-0.5">Jl. Raya Ambawang No. 01, Kecamatan Kubu, Kabupaten Kubu Raya, Kalimantan Barat 78391</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-lg shrink-0"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Telepon / Whatsapp</h4>
+                                <p class="text-gray-500 mt-0.5">+62 812-3456-7890</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-lg shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Email Resmi</h4>
+                                <p class="text-gray-500 mt-0.5">desambawang.kuburaya@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/6281234567890" target="_blank" class="block text-center py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition">
+                        <i class="fa-brands fa-whatsapp text-lg mr-2"></i> Hubungi Via WhatsApp Live
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 bg-white p-8 rounded-3xl shadow-sm border border-gray-100 space-y-4">
+                    <h3 class="font-bold text-gray-900 text-xl border-b border-gray-100 pb-3">Kirim Pesan Langsung</h3>
+                    <form onsubmit="alert('Pesan berhasil terkirim!'); event.preventDefault();" class="space-y-4 text-xs sm:text-sm">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Nama Anda" required class="p-3 bg-gray-50 border border-gray-300 rounded-xl w-full">
+                            <input type="email" placeholder="Email Anda" required class="p-3 bg-gray-50 border border-gray-300 rounded-xl w-full">
+                        </div>
+                        <input type="text" placeholder="Subjek Pesan" required class="p-3 bg-gray-50 border border-gray-300 rounded-xl w-full">
+                        <textarea rows="4" placeholder="Tuliskan pesan Anda di sini..." required class="p-3 bg-gray-50 border border-gray-300 rounded-xl w-full"></textarea>
+                        <button type="submit" class="px-6 py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow transition">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== VIEW 10: ADMIN DASHBOARD ==================== -->
+        <section id="view-admin" class="view-page hidden py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="bg-gray-900 text-white p-6 rounded-3xl flex flex-col sm:flex-row justify-between items-center gap-4 shadow-xl">
+                <div>
+                    <span class="text-xs bg-amber-500 text-gray-900 font-bold px-2.5 py-1 rounded">Panel Administrator Desa</span>
+                    <h2 class="text-2xl font-extrabold mt-1">Dashboard Pengelola Website</h2>
+                    <p class="text-xs text-gray-400">Selamat datang, Admin Desa Ambawang (Sistem Pengelolaan Informasi Desa)</p>
+                </div>
+                <button onclick="switchView('home')" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar Admin
+                </button>
+            </div>
+
+            <!-- Dashboard Stats Summary -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                    <span class="text-xs text-gray-400 font-bold uppercase">Surat Masuk</span>
+                    <h3 class="text-2xl font-black text-brand-700 mt-1">18 Pengajuan</h3>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                    <span class="text-xs text-gray-400 font-bold uppercase">Pengaduan Warga</span>
+                    <h3 class="text-2xl font-black text-amber-600 mt-1">5 Baru</h3>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                    <span class="text-xs text-gray-400 font-bold uppercase">Total Berita</span>
+                    <h3 class="text-2xl font-black text-blue-600 mt-1">24 Diterbitkan</h3>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                    <span class="text-xs text-gray-400 font-bold uppercase">Pengunjung Bulan Ini</span>
+                    <h3 class="text-2xl font-black text-purple-600 mt-1">1.420 Hits</h3>
+                </div>
+            </div>
+
+            <!-- Admin Action Tables -->
+            <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm space-y-4">
+                <h3 class="font-bold text-gray-900 text-lg border-b border-gray-100 pb-3"><i class="fa-solid fa-list-check text-brand-600 mr-2"></i>Daftar Pengajuan Surat Terbaru</h3>
+                <div class="overflow-x-auto text-xs">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-100 text-gray-500 font-semibold uppercase">
+                                <th class="p-3">No. Pengajuan</th>
+                                <th class="p-3">Nama Pemohon</th>
+                                <th class="p-3">Jenis Surat</th>
+                                <th class="p-3">Tanggal</th>
+                                <th class="p-3">Status</th>
+                                <th class="p-3 text-right">Aksi Management</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="p-3 font-bold">SRT-2026-041</td>
+                                <td class="p-3">Budi Santoso</td>
+                                <td class="p-3">Surat Keterangan Usaha</td>
+                                <td class="p-3">05 Agt 2026</td>
+                                <td class="p-3"><span class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded">Menunggu</span></td>
+                                <td class="p-3 text-right space-x-1">
+                                    <button onclick="alert('Permohonan disetujui')" class="px-2.5 py-1 bg-emerald-600 text-white rounded font-bold">Setujui</button>
+                                    <button onclick="alert('Permohonan ditolak')" class="px-2.5 py-1 bg-red-600 text-white rounded font-bold"><Tolak></Tolak></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <!-- Col 1: Identitas -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-600 text-white rounded-xl flex items-center justify-center font-bold text-lg">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-white">DESA AMBAWANG</h3>
+                            <p class="text-xs text-gray-400">Kec. Kubu, Kab. Kubu Raya</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Website resmi Pemerintah Desa Ambawang sebagai sarana pelayanan publik online dan transparansi penyelenggaraan pemerintahan desa.
+                    </p>
+                </div>
+
+                <!-- Col 2: Navigasi Cepat -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-accent-500 mb-4">Navigasi Utama</h4>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li><button onclick="switchView('profil')" class="hover:text-white transition">Profil Desa & Sejarah</button></li>
+                        <li><button onclick="switchView('pemerintahan')" class="hover:text-white transition">Struktur Perangkat Desa</button></li>
+                        <li><button onclick="switchView('transparansi')" class="hover:text-white transition">Transparansi Dana Desa APBDes</button></li>
+                        <li><button onclick="switchView('layanan')" class="hover:text-white transition">Layanan Surat Online</button></li>
+                        <li><button onclick="switchView('pengaduan')" class="hover:text-white transition">Pengaduan Masyarakat</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Jam Layanan -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-accent-500 mb-4">Jam Pelayanan Office</h4>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li><span class="font-semibold text-white">Senin - Kamis:</span> 08.00 - 15.30 WIB</li>
+                        <li><span class="font-semibold text-white">Jumat:</span> 08.00 - 11.30 WIB</li>
+                        <li><span class="font-semibold text-white">Sabtu - Minggu:</span> Libur / Pelayanan Online</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Sosial Media & Alamat -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-accent-500 mb-4">Media Sosial & Kontak</h4>
+                    <p class="text-xs text-gray-300 mb-4">Ikuti perkembangan kegiatan desa di kanal resmi kami:</p>
+                    <div class="flex gap-3 text-lg">
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-brand-600 flex items-center justify-center text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-brand-600 flex items-center justify-center text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-brand-600 flex items-center justify-center text-white transition"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Line -->
+            <div class="pt-8 text-center text-xs text-gray-500">
+                <p>&copy; 2026 Pemerintah Desa Ambawang. Kecamatan Kubu, Kabupaten Kubu Raya. Hak Cipta Dilindungi Undang-Undang.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Dynamic Page Switching Logic
+        function switchView(viewId) {
+            // Hide all views
+            const views = document.querySelectorAll('.view-page');
+            views.forEach(view => view.classList.add('hidden'));
+
+            // Show targeted view
+            const targetView = document.getElementById('view-' + viewId);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Mobile Hamburger Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Generic Modal Toggle
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+        }
+
+        // Quick Search Simulator
+        function quickSearch(keyword) {
+            document.getElementById('search-input').value = keyword;
+            alert('Menampilkan hasil pencarian untuk: ' + keyword);
+            toggleModal('modal-search');
+        }
+
+        // Interactive Layanan Surat Selection
+        function selectSurat(namaSurat) {
+            document.getElementById('input-jenis-surat').value = namaSurat;
+            document.getElementById('form-surat-title').innerText = 'Form Pengajuan: ' + namaSurat;
+        }
+
+        // Submit Surat Form Simulator
+        function submitSurat(event) {
+            event.preventDefault();
+            const randomNo = 'SRT-2026-' + Math.floor(1000 + Math.random() * 9000);
+            alert('Pengajuan Berhasil Dikirim!\n\nNomor Registrasi Anda: ' + randomNo + '\nSimpan nomor ini untuk melakukan pengecekan status.');
+        }
+
+        // Submit Pengaduan Form Simulator
+        function submitPengaduan(event) {
+            event.preventDefault();
+            const randomTicket = 'TKT-2026-' + Math.floor(100 + Math.random() * 900);
+            alert('Laporan Pengaduan Berhasil Terkirim!\n\nNomor Tiket Anda: ' + randomTicket + '\nPetugas kami akan segera menindaklanjuti.');
+        }
+
+        // Check Ticket Simulator
+        function checkTicket() {
+            const ticketInput = document.getElementById('input-ticket').value;
+            if (ticketInput.trim() === '') {
+                alert('Silakan masukkan nomor tiket terlebih dahulu!');
+                return;
+            }
+            document.getElementById('ticket-result').classList.remove('hidden');
+        }
+
+        // Read News Detail Simulator
+        function readNewsDetail(title) {
+            alert('Membuka rincian artikel berita: ' + title);
+        }
+    </script>
+</body>
+</html>
